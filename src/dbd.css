@@ -1,0 +1,60 @@
+.sidebar { position: sticky; top: 0; align-self: start; max-height: 100vh; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.sidebutton { min-height: 42px; padding: 10px 12px; }
+.sidebutton svg, .examNotice svg, .sourceLine svg { flex-shrink: 0; }
+.sidebutton span { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.sidebutton b { flex-shrink: 0; }
+.chapterTitle { margin-top: 26px; }
+.content h1 { margin-top: 0; }
+.questionAnchor { scroll-margin-block-start: 18px; }
+.questionTopic, .formatHint { color: #b0c1d3; font-size: 13px; line-height: 1.55; }
+.questionTopic { margin: 0 0 10px; }
+.questionCard h2 { font-size: clamp(20px, 2.4vw, 27px); line-height: 1.35; max-width: 46ch; overflow-wrap: anywhere; }
+.formatHint { margin: 0 0 17px; }
+.questionCounter { white-space: nowrap; }
+.metric strong, .questionCounter, .navHead strong { font-family: Outfit, system-ui, sans-serif; }
+.answerText { line-height: 1.55; overflow-wrap: anywhere; }
+.answer:disabled, .pairRow select:disabled { opacity: 1; cursor: default; }
+.answer.right { border-color: #6ccca1; }
+.answer.wrong { border-color: #e17881; }
+.answer.wrong .letter { background: #482e3d; color: #f7bdc2; border-color: #e17881; }
+button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #d6f19a; outline-offset: 3px; }
+.pairGrid { display: grid; gap: 10px; }
+.pairRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; border: 1px solid #34445a; border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.5; }
+.pairRow select { width: 100%; min-width: 0; color: #deebf6; background: #101b2d; border: 1px solid #596b80; border-radius: 7px; padding: 9px 5px; font-size: 13px; }
+.chosenOrder { padding: 14px 16px; margin-top: 14px; border-left: 3px solid #93b470; background: #172a35; font-size: 13px; line-height: 1.65; }
+.chosenOrder ol, .feedback ol, .feedback ul { margin: 5px 0 9px; padding-left: 22px; }
+.checkAnswer { border: 1px solid; margin-top: 15px; padding: 10px 16px; border-radius: 9px; font-size: 13px; }
+.sourceLine { display: flex; align-items: baseline; gap: 8px; font-size: 12px; }
+.feedback .sourceLine { align-items: center; margin-top: 12px; }
+.feedbackTitle, .solutionHeading { font-weight: 750; }
+.solutionPairs { margin: 8px 0; }
+.solutionPairs div { margin-block: 7px; }
+.solutionPairs dt { font-weight: 600; }
+.solutionPairs dd { margin: 0; }
+.examNotice { display: flex; gap: 10px; align-items: center; margin: 0 0 15px; border: 1px solid #40563c; padding: 13px 15px; background: #1b2b23; border-radius: 10px; color: #cbdfc4; font-size: 13px; line-height: 1.55; }
+.resultActions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.finish p, .finish h2 { margin: 0; }
+.score { font-size: 34px; color: #c6f17d; }
+.courseInfo { border-top: 1px solid #2c3b4e; padding: 16px 0; margin-top: 24px; color: #b0c2d5; font-size: 13px; line-height: 1.65; }
+.courseInfo summary { cursor: pointer; color: #dbe6ef; }
+.navBackdrop, .sidebarClose { display: none; }
+@media (min-width: 951px) {
+  .layout { grid-template-columns: 284px minmax(0, 1fr); }
+}
+@media (max-width: 950px) {
+  .sidebar.visible { position: fixed; top: 0; left: 0; bottom: 0; max-height: 100dvh; width: min(295px, 88vw); padding-top: 16px; }
+  .navBackdrop { display: block; position: fixed; inset: 0; z-index: 2; background: #020813af; border: 0; }
+  .sidebarClose { display: flex; align-items: center; gap: 8px; margin: 0 0 20px auto; padding: 9px; color: #dbe6ef; background: transparent; border: 0; }
+  .controlRight { flex-wrap: wrap; }
+  .controlRight select { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 580px) {
+  .pairRow { grid-template-columns: 1fr; gap: 7px; }
+  .pairRow select { font-size: 16px; }
+  .questionHeader { align-items: flex-start; }
+  .actions { flex-wrap: wrap; }
+  .actions .actionRight { margin-left: auto; }
+  .resultActions button { width: 100%; }
+  .examNotice { align-items: flex-start; }
+  .metric small { font-size: 9px; }
+}

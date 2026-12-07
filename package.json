@@ -1,18 +1,18 @@
 {
-  "name": "qualitaetsmanagement-klausurtrainer",
-  "version": "2.0.0",
+  "name": "datenbankdesign-klausurtrainer",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/offline-copy.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node scripts/validate-questions.mjs"
+    "test": "node --test scripts/validate-dbd.test.mjs"
   },
   "dependencies": {
-    "vite": "^6.2.6",
+    "lucide-react": "^0.468.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "lucide-react": "^0.468.0"
+    "vite": "^6.2.6"
   }
 }

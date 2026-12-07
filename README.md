@@ -1,55 +1,59 @@
-# Qualitätsmanagement – Klausurtrainer
+# Datenbankdesign – Klausurtrainer
 
-React/Vite-Lernapp auf Basis des bisherigen ITI-Trainers, jetzt für alle zwölf Module der Lehrveranstaltung Qualitätsmanagement.
+Lern- und Prüfungstrainer zur Lehrveranstaltung Datenbankdesign (DBD) am FH CAMPUS 02. Die Organisationsfolien 14, 18 und 20 in Modul 0 beschreiben die Prüfungsform, die Bewertung und den Umfang. Prüfungsstoff sind die Module 1 bis 6. Modul 7 ergänzt die praktische Arbeit mit HeidiSQL und DBeaver.
 
-## Fragekataloge
+## Fragenkatalog
 
-| Katalog | Anzahl | Status |
-|---|---:|---|
-| Altklausur vom 16.01.2025 | 40 | Fachlich geprüft und korrigiert |
-| Altklausur vom 31.01.2025 | 30 | Fachlich geprüft und korrigiert |
-| Neue Probeklausur | 40 | Neu erstellt, deckt alle 12 Module ab |
-| Kapitel 1–10 | 116 | Zehn eigene Lernkataloge (8–16 Fragen je Kapitel) |
-| Kapitel 11 – Statistik | 28 | Begriffe, Wahrscheinlichkeiten, Regelkarten, Rechnungen |
-| Kapitel 12 – Werkzeuge | 36 | FMEA, Poka-Yoke, Kreativitätstechniken, Audits |
-| **Gesamt** | **290** | Je vier Optionen und eine richtige Antwort |
+| Modul | Kahoot-Wiederholung | Neue Übungsfragen |
+| --- | ---: | ---: |
+| 1 · Datenbankdesign | 12 | 18 |
+| 2 · Datenbankinfrastrukturen | 12 | 18 |
+| 3 · Benutzerverwaltung | 12 | 18 |
+| 4 · Berechtigungsverwaltung | 12 | 18 |
+| 5 · Monitoring von Datenbanken | 12 | 18 |
+| 6 · Verteilen von Datenbanken | 12 | 18 |
+| 7 · DBMS-Tools (freiwillig) | – | 8 |
+| **Gesamt** | **72** | **116** |
 
-Die Altklausuren wurden inhaltlich überarbeitet, sind also keine unveränderten Abschriften. Mehrdeutige Antwortmöglichkeiten und fehlerhafte Markierungen wurden berichtigt. Ein offizieller Lösungsschlüssel wurde nicht bereitgestellt. Details stehen in KORREKTUREN.md.
+Die 188 eigenständigen Aufgaben verteilen sich auf 180 Fragen zum Prüfungsstoff und acht Zusatzfragen. Die Probeklausur verwendet eine feste Auswahl von vier neuen Aufgaben pro Prüfungsmodul. Sie umfasst alle fünf im Trainer verfügbaren Antwortformate und zählt als Auswahl aus dem Bestand.
 
-## Funktionen
+Die 72 Wiederholungsaufgaben folgen der Nummerierung der sechs bereitgestellten Kahoots. Formulierungen und Antwortmöglichkeiten sind für den Trainer bearbeitet. Bildaufgaben beschreiben das abgebildete Schema als eigenständige Textaufgabe. Lösungen nennen den Wissenscheck und die passenden Vorlesungsfolien. Neue Aufgaben sind als Übungsfragen gekennzeichnet.
 
-- Lernmodus: Sofortiges Feedback mit Musterlösung, kurzer Erklärung und Modulbezug.
-- Prüfungsmodus: Erst nach der Abgabe werden Lösungen angezeigt. Antworten bleiben bis zur Abgabe veränderbar, fehlende Antworten sind falsch.
-- Drei Prüfungskataloge, **zwölf eigene Kapitelkataloge** und Gesamtmodus.
-- Kapitelkataloge mit insgesamt **180 quellenbezogenen, überarbeiteten Fragen**; Antwortpositionen werden stabil und reproduzierbar gemischt.
-- Plausible fachnahe Distraktoren statt offensichtlicher Unsinnsoptionen; Beispiele verwenden Verwechslungen zwischen Methoden, benachbarten Normkapiteln und typischen Rechenfehlern.
-- Die automatische Validierung warnt bei verdächtigen Antwortlängen und mehreren auffälligen absoluten Aussagen. Eine inhaltliche Prüfung bleibt trotzdem notwendig.
-- Themenfilter für gemischte Kataloge und Fehlerfilter nach Beantwortung.
-- Lokaler Lernfortschritt im Browser, getrennt von alten ITI-Daten.
-- Bestehensgrenze aus den Vorlesungsfolien: **über 50 %**, d. h. mindestens 21/40 bzw. 16/30.
+In Modul 5, Kahoot-Frage 5, ist der Verlust des Hauptspeichers in der Vorlage zweimal markiert. Der Trainer verwendet die beiden Ausfallfolgen aus Folie 67, den Verlust des flüchtigen Speicherinhalts und den Verlust der Festplattenkopie. Der Hinweis steht auch in der Aufgabenlösung. Bei Modul 4, Kahoot-Frage 5, ist die Klausel für die Auswahl des Authentifizierungsplugins aus der Folie übernommen. Die Lösung erläutert die Verwechslung des Socket- und des Passwortplugins auf Folie 12. [MariaDB-Dokumentation zur Socket-Authentifizierung](https://mariadb.com/docs/server/reference/plugins/authentication-plugins/authentication-plugin-unix-socket)
 
-## Befehle
+## Lernen und Prüfung
 
-    npm install
-    npm run test
-    npm run dev
-    npm run build
+- Im Lernmodus folgt das Feedback bei Einfachauswahl und Wahr/Falsch direkt auf die Auswahl. Bei Mehrfachauswahl, Reihenfolge und Zuordnung wird die Antwort mit **Antwort prüfen** bewertet.
+- Eine Sortieraufgabe lässt sich mit Maus, Touch oder Tastatur durch Antippen der Begriffe lösen. Ein zweites Antippen entfernt einen Begriff aus der gewählten Reihenfolge.
+- Im Prüfungsmodus bleiben Antworten bis zur Abgabe änderbar. Jede vollständig richtige Aufgabe bringt genau einen Übungspunkt. Bei Mehrfachauswahl muss die gewählte Menge stimmen. Bei Reihenfolge und Zuordnung zählt auch die Position. Offene Aufgaben ergeben null Punkte.
+- Die Probeklausur setzt das Übungsziel bei 13 von 24 Punkten. Die Organisationsfolien nennen für die tatsächliche Klausur und das Fallbeispiel jeweils mehr als 50 Prozent. Die Anzahl und Einzelgewichtung der Übungsaufgaben wurden für diesen Trainer gewählt.
+- Die Fehlerübung greift zuvor falsch bewertete Aufgaben auf. Der Browser speichert Lernstand und Prüfungsentwürfe getrennt nach Fach und Katalog. Eine abgeschlossene Prüfung behält bei der Nachbesprechung ihre ursprünglichen Antworten.
 
-## Deployment
+## Starten
 
-Die bisherige Render-Konfiguration kann unverändert weiterbenutzt werden: statisches Vite-Build, Veröffentlichung aus dist. Ein vorhandener Render-Dienst wird dadurch nicht automatisch umbenannt. Änderungen können zuerst über einen Pull-Request-Preview getestet werden.
+Für die lokale Entwicklung im Projekt `iti-klausurtrainer`:
 
-## Wichtige Dateien
+```sh
+npm install
+npm run dev
+```
 
-- src/qmHkQuestions.js: Altklausur 16.01.2025
-- src/qmJanQuestions.js: Altklausur 31.01.2025
-- src/qmNewQuestions.js: neue Probeklausur
-- src/qmModule1.js bis src/qmModule12.js: kapitelweise Fragen mit Folienbezug
-- src/qmModuleCatalogs.js: Kapitel-Metadaten, aggregierter Katalog und Antwortdurchmischung
-- src/main.jsx: Trainer-Oberfläche mit Lern- und Prüfungsmodus
-- src/qm.css: responsive Anpassungen
-- scripts/validate-questions.mjs: automatische Validierung
-- .github/workflows/qm-check.yml: CI für Tests und Vite-Build
-- KORREKTUREN.md: fachliche Korrekturen der Altklausuren
+Katalog, Auswertung und Produktionsbuild im selben Projekt prüfen:
 
-Die älteren ITI-Quelldateien sind weiterhin im Repository, werden aber von der QM-Oberfläche nicht importiert. Automatische Tests belegen Struktur und Konsistenz, nicht die amtliche Richtigkeit von Antworten.
+```sh
+npm test
+npm run build
+```
+
+Der Build erzeugt die Web-App unter `dist/index.html` sowie `dist/lernen.html` als einzelne, offline nutzbare Datei. Die Offline-Datei lässt sich direkt im Browser öffnen. Zum lokalen Speichern des Lernfortschritts beim selben Browser und Dateipfad bleiben. Die vorhandene Render-Konfiguration verwendet weiterhin `dist` als Veröffentlichungsverzeichnis.
+
+## Code
+
+- `src/dbd/module1.js` bis `module7.js` enthalten die Wissenschecks und die neuen Aufgaben mit Lösung, Begründung und Foliennummern.
+- `src/dbd/question.js` bereitet Antwortoptionen mit stabiler Reihenfolge auf und bewertet die fünf Formate.
+- `src/dbd/catalogs.js` definiert Modulansichten, Wissenschecks, Übungsklausur und Quellenanzeige.
+- `src/dbd/session.js` verwaltet Lernfortschritt, Prüfungsentwürfe und Fehlerübung.
+- `src/dbd/Question.jsx` und `src/main.jsx` zeigen Aufgaben, Navigation und Auswertung.
+- `scripts/validate-dbd.test.mjs` prüft Katalogabdeckung, Quellenbereiche, Lösungen und Sitzungsverhalten.
+
+Die früheren ITI- und QM-Quellen sind über den Git-Verlauf und die vorhandenen Fachdaten im Repository nachvollziehbar.
