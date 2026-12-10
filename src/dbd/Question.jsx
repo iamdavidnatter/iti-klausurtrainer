@@ -1,5 +1,5 @@
-import React from 'react';
-import { CheckCircle2, XCircle, BookOpen } from 'lucide-react';
+import React, { useRef } from 'react';
+import { CheckCircle2, XCircle, BookOpen, Maximize2 } from 'lucide-react';
 import { isComplete, isCorrect } from './question.js';
 import { modules, questionLabel, sourceLabel } from './catalogs.js';
 
@@ -10,6 +10,28 @@ const formats = {
   order: ['Reihenfolge', 'Tippe die Begriffe in der gesuchten Reihenfolge an. Erneutes Antippen entfernt einen Begriff.'],
   match: ['Zuordnung', 'Wähle zu jeder Beschreibung den passenden Begriff. Jeder Begriff gehört zu genau einer Beschreibung.'],
 };
+
+const diagrams = import.meta.glob('./exam-2024-images/*.webp', { eager: true, import: 'default', query: '?url' });
+
+function QuestionDiagram({ question }) {
+  const viewer = useRef(null);
+  const filename = 'question-' + String(question.number).padStart(2, '0') + '.webp';
+  const src = diagrams['./exam-2024-images/' + filename];
+  return <div className="questionDiagram">
+    <img src={src} alt={question.diagramAlt}/>
+    <button className="outline diagramButton" type="button" onClick={() => viewer.current.showModal()}>
+      <Maximize2 size={16} aria-hidden="true"/> Abbildung vergrößern
+    </button>
+    <dialog className="diagramViewer" ref={viewer} aria-label="Vergrößerte Prüfungsabbildung">
+      <form method="dialog" className="diagramViewerActions">
+        <button className="outline diagramButton">Schließen</button>
+      </form>
+      <div className="diagramScroll" tabIndex={0} role="region" aria-label="Bildbereich">
+        <img src={src} alt={question.diagramAlt}/>
+      </div>
+    </dialog>
+  </div>;
+}
 
 function Feedback({ question, picks }) {
   const correct = isCorrect(question, picks);
@@ -56,6 +78,7 @@ export default function Question({ question, index, total, entry, revealed, exam
     <div className="progress" aria-hidden="true"><div style={{width: ((index + 1) / total * 100) + '%'}}/></div>
     <p className="questionTopic">Modul {question.module} · {modules[question.module - 1].name}</p>
     <h2 id="question-prompt">{question.prompt}</h2>
+    {question.diagramAlt && <QuestionDiagram key={question.id} question={question}/>}
     <p className="formatHint">{hint}</p>
     {question.kind === 'match' ? <div className="pairGrid">
       {question.labels.map((label, row) => <label key={label} className="pairRow">

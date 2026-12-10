@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { allQuestions, byId, catalogs, catalogById, modules, sourceLabel } from '../src/dbd/catalogs.js';
 import { isComplete, isCorrect, prepareQuestion } from '../src/dbd/question.js';
 import { currentRun, emptySession, incorrectIds, recordAnswer, resetRun, restoreSession, submitExam } from '../src/dbd/session.js';
@@ -10,7 +11,7 @@ test('every supplied Kahoot item and every new task is uniquely addressable and 
   assert.equal(modules.length, 7);
   assert.equal(allQuestions.length, 228);
   assert.equal(byId.size, allQuestions.length);
-  assert.equal(new Set(allQuestions.map(q => q.prompt)).size, allQuestions.length);
+  assert.equal(new Set(allQuestions.map(q => q.diagramAlt ? q.prompt + ' ' + q.diagramAlt : q.prompt)).size, allQuestions.length);
   for (const module of modules) {
     for (const [origin, count] of [['kahoot', module.number === 7 ? 0 : 12], ['practice', module.number === 7 ? 8 : 18]]) {
       const tasks = module.questions.filter(q => q.origin === origin);
@@ -37,6 +38,14 @@ test('every supplied Kahoot item and every new task is uniquely addressable and 
       }
     }
   }
+});
+
+test('all ten original diagrams are attached to their past-exam question and have descriptive alt text', () => {
+  const imageQuestions = allQuestions.filter(q => q.diagramAlt);
+  assert.ok(imageQuestions.every(q => q.origin === 'exam-2024-11-29' && q.diagramAlt.length > 40));
+  assert.deepEqual(imageQuestions.map(q => q.number), [1, 3, 8, 10, 13, 29, 30, 34, 37, 40]);
+  const files = readdirSync(new URL('../src/dbd/exam-2024-images/', import.meta.url)).sort();
+  assert.deepEqual(files, imageQuestions.map(q => 'question-' + String(q.number).padStart(2, '0') + '.webp'));
 });
 
 test('exam scope, practice totals and balanced sample use the same question identities', () => {

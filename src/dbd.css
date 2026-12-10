@@ -10,6 +10,14 @@
 .questionTopic { margin: 0 0 10px; }
 .questionCard h2 { font-size: clamp(20px, 2.4vw, 27px); line-height: 1.35; max-width: 46ch; overflow-wrap: anywhere; }
 .formatHint { margin: 0 0 17px; }
+.questionDiagram { display: grid; justify-items: start; gap: 10px; margin: 0 0 18px; }
+.questionDiagram > img { display: block; max-width: 100%; max-height: 580px; width: auto; height: auto; border-radius: 6px; background: white; }
+.diagramButton { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #596b80; border-radius: 8px; padding: 8px 11px; font-size: 13px; }
+.diagramViewer { box-sizing: border-box; width: fit-content; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 12px; color: #e8eff7; background: #101b2c; border: 1px solid #405068; border-radius: 12px; overflow: hidden; }
+.diagramViewer::backdrop { background: #020813cf; }
+.diagramViewerActions { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.diagramScroll { max-height: calc(100dvh - 100px); overflow: auto; overscroll-behavior: contain; background: white; }
+.diagramScroll img { display: block; min-width: 260px; height: auto; }
 .questionCounter { white-space: nowrap; }
 .metric strong, .questionCounter, .navHead strong { font-family: Outfit, system-ui, sans-serif; }
 .answerText { line-height: 1.55; overflow-wrap: anywhere; }
