@@ -15,7 +15,9 @@ Lern- und Prüfungstrainer zur Lehrveranstaltung Datenbankdesign (DBD) am FH CAM
 | 7 · DBMS-Tools (freiwillig) | – | 8 |
 | **Gesamt** | **72** | **116** |
 
-Die 188 eigenständigen Aufgaben verteilen sich auf 180 Fragen zum Prüfungsstoff und acht Zusatzfragen. Die Probeklausur verwendet eine feste Auswahl von vier neuen Aufgaben pro Prüfungsmodul. Sie umfasst alle fünf im Trainer verfügbaren Antwortformate und zählt als Auswahl aus dem Bestand.
+Mit den 40 Aufgaben der Altklausur vom 29.11.2024 enthält der Trainer 228 eigenständige Aufgaben, davon 220 zum Prüfungsstoff und acht Zusatzfragen. Die Probeklausur verwendet eine feste Auswahl von vier neuen Aufgaben pro Prüfungsmodul. Sie umfasst alle fünf Antwortformate und zählt als Auswahl aus dem Bestand.
+
+Die Altklausur übernimmt die ursprüngliche Reihenfolge und beschreibt Bildaufgaben anhand der dargestellten Abläufe und Strukturen. Die beiden Aufgaben mit Punktverlust im ausgewerteten Versuch wurden anhand der Vorlesungsfolien geprüft. Bei Frage 4 ist entscheidend, dass mehrere Primärserver schreiben können und die Konfliktkoordination die Antwortzeit erhöhen kann (Modul 6, Folien 68–72). Bei Frage 6 ist allein die Übernahme vorhandener Daten aus einem Altsystem richtig (Modul 1, Folien 19 und 81).
 
 Die 72 Wiederholungsaufgaben folgen der Nummerierung der sechs bereitgestellten Kahoots. Formulierungen und Antwortmöglichkeiten sind für den Trainer bearbeitet. Bildaufgaben beschreiben das abgebildete Schema als eigenständige Textaufgabe. Lösungen nennen den Wissenscheck und die passenden Vorlesungsfolien. Neue Aufgaben sind als Übungsfragen gekennzeichnet.
 
@@ -25,7 +27,7 @@ In Modul 5, Kahoot-Frage 5, ist der Verlust des Hauptspeichers in der Vorlage zw
 
 - Im Lernmodus folgt das Feedback bei Einfachauswahl und Wahr/Falsch direkt auf die Auswahl. Bei Mehrfachauswahl, Reihenfolge und Zuordnung wird die Antwort mit **Antwort prüfen** bewertet.
 - Eine Sortieraufgabe lässt sich mit Maus, Touch oder Tastatur durch Antippen der Begriffe lösen. Ein zweites Antippen entfernt einen Begriff aus der gewählten Reihenfolge.
-- Im Prüfungsmodus bleiben Antworten bis zur Abgabe änderbar. Jede vollständig richtige Aufgabe bringt genau einen Übungspunkt. Bei Mehrfachauswahl muss die gewählte Menge stimmen. Bei Reihenfolge und Zuordnung zählt auch die Position. Offene Aufgaben ergeben null Punkte.
+- Im Prüfungsmodus bleiben Antworten bis zur Abgabe änderbar. In der Altklausur zählen vollständig richtige Aufgaben je zwei Punkte und in den übrigen Katalogen je einen. Bei Mehrfachauswahl muss die gewählte Menge stimmen. Bei Reihenfolge und Zuordnung zählt auch die Position. Offene Aufgaben ergeben null Punkte.
 - Die Probeklausur setzt das Übungsziel bei 13 von 24 Punkten. Die Organisationsfolien nennen für die tatsächliche Klausur und das Fallbeispiel jeweils mehr als 50 Prozent. Die Anzahl und Einzelgewichtung der Übungsaufgaben wurden für diesen Trainer gewählt.
 - Die Fehlerübung greift zuvor falsch bewertete Aufgaben auf. Der Browser speichert Lernstand und Prüfungsentwürfe getrennt nach Fach und Katalog. Eine abgeschlossene Prüfung behält bei der Nachbesprechung ihre ursprünglichen Antworten.
 

@@ -6,6 +6,10 @@ import * as privileges from './module4.js';
 import * as monitoring from './module5.js';
 import * as distribution from './module6.js';
 import * as tools from './module7.js';
+import { pastExamDate, pastExamQuestions } from './pastExam2024.js';
+
+const pastExamId = 'exam-2024-11-29';
+const pastExam = pastExamQuestions.map(q => prepareQuestion(q, q.module, pastExamId));
 
 const syllabus = [
   ['Datenbankdesign', design],
@@ -28,7 +32,7 @@ export const modules = syllabus.map(([name, data], index) => {
   };
 });
 
-export const allQuestions = modules.flatMap(module => module.questions);
+export const allQuestions = [...modules.flatMap(module => module.questions), ...pastExam];
 export const byId = new Map(allQuestions.map(q => [q.id, q]));
 const examMaterial = allQuestions.filter(q => q.module <= 6);
 const kahoot = examMaterial.filter(q => q.origin === 'kahoot');
@@ -57,8 +61,13 @@ export const catalogs = [
     description: 'Eine Übungsklausur mit vier Aufgaben aus jedem der sechs Prüfungsmodule. Im Prüfungsmodus bekommst du die Lösungen nach der Abgabe.',
   },
   {
+    id: pastExamId, name: 'Altklausur ' + pastExamDate, questions: pastExam,
+    description: '40 geprüfte Aufgaben in der ursprünglichen Reihenfolge. Im Prüfungsmodus sind bis zu 80 Punkte möglich.',
+    pointsPerQuestion: 2,
+  },
+  {
     id: 'all', name: 'Gesamter Prüfungsstoff', questions: examMaterial,
-    description: 'Alle Kahoot- und Übungsfragen zu den sechs prüfungsrelevanten Modulen.',
+    description: 'Altklausur, Kahoot-Wiederholung und zusätzliche Aufgaben zu den sechs Prüfungsmodulen.',
   },
   ...modules.map(module => ({
     ...module,
@@ -70,7 +79,13 @@ export const catalogs = [
 
 export const catalogById = new Map(catalogs.map(catalog => [catalog.id, catalog]));
 
+export function questionLabel(q) {
+  if (q.origin === pastExamId) return 'Altklausur · Frage ' + q.number;
+  return (q.origin === 'kahoot' ? 'Kahoot ' : 'Übungsfrage ') + q.module + '.' + q.number;
+}
+
 export function sourceLabel(q) {
   const slides = 'Modul ' + q.module + ' · ' + (/^[0-9]+$/.test(q.pages) ? 'Folie ' : 'Folien ') + q.pages;
+  if (q.origin === pastExamId) return 'Altklausur ' + pastExamDate + ' · Frage ' + q.number + ' / ' + slides;
   return q.origin === 'kahoot' ? 'Kahoot ' + q.module + ' · Frage ' + q.number + ' / ' + slides : slides;
 }

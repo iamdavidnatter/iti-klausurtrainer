@@ -31,6 +31,7 @@ function App() {
   const correct = evaluated.filter(q => isCorrect(q, entries[q.id].picks)).length;
   const errors = incorrectIds(questions, entries);
   const score = questions.length ? Math.round(correct / questions.length * 100) : 0;
+  const pointsPerQuestion = catalog.pointsPerQuestion ?? 1;
   const showResults = !exam || submitted;
   const revealed = exam ? submitted : Boolean(entry?.checked);
 
@@ -129,11 +130,13 @@ function App() {
             </button>}
           </div>
         </div>
-        {exam && !submitted && <p className="examNotice"><Clock size={17}/>Du bearbeitest den ganzen Katalog. Bis zur Abgabe kannst du Antworten ändern. Jede vollständig richtige Aufgabe zählt einen Punkt.</p>}
+        {exam && !submitted && <p className="examNotice"><Clock size={17}/>Du bearbeitest den ganzen Katalog. Bis zur Abgabe kannst du Antworten ändern. Für jede vollständig richtige Aufgabe bekommst du {pointsPerQuestion === 1 ? 'einen Punkt' : pointsPerQuestion + ' Punkte'}.</p>}
         <div ref={anchor} className="questionAnchor">
           {state.result ? <section className="questionCard finish" aria-label="Auswertung">
             <h2>{exam ? 'Prüfung ausgewertet' : 'Lernstand'}</h2>
-            <strong className="score">{correct} / {questions.length}</strong>
+            {exam && pointsPerQuestion > 1
+              ? <strong className="score">{correct * pointsPerQuestion} / {questions.length * pointsPerQuestion} Punkte</strong>
+              : <strong className="score">{correct} / {questions.length}</strong>}
             <p>{score} % der Aufgaben richtig. {exam ? (questions.length - answered) + ' offen gelassen.' : (questions.length - evaluated.length) + ' noch unbewertet.'}</p>
             {exam && catalog.id === 'sample' && <p>{correct * 2 > questions.length ? 'Übungsziel erreicht.' : 'Übungsziel noch offen.'} Für mehr als die Hälfte brauchst du hier {Math.floor(questions.length / 2) + 1} richtige Aufgaben.</p>}
             <div className="resultActions"><button className="outline" onClick={() => showQuestion(0)}><BookOpen size={16}/> Antworten ansehen</button>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { CheckCircle2, XCircle, BookOpen } from 'lucide-react';
 import { isComplete, isCorrect } from './question.js';
-import { modules, sourceLabel } from './catalogs.js';
+import { modules, questionLabel, sourceLabel } from './catalogs.js';
 
 const formats = {
   single: ['Einfachauswahl', 'Wähle eine Antwort.'],
@@ -48,7 +48,7 @@ export default function Question({ question, index, total, entry, revealed, exam
   return <section className="questionCard" aria-labelledby="question-prompt">
     <div className="questionHeader">
       <div className="chips">
-        <span className="chip mainchip">{question.origin === 'kahoot' ? 'Kahoot' : 'Übungsfrage'} {question.module}.{question.number}</span>
+        <span className="chip mainchip">{questionLabel(question)}</span>
         <span className="chip">{format}</span>
       </div>
       <span className="questionCounter" aria-label={'Frage ' + (index + 1) + ' von ' + total}>{index + 1} <span>/ {total}</span></span>

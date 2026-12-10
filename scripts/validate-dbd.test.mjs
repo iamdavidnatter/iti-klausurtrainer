@@ -8,7 +8,7 @@ const slideCounts = [99, 102, 85, 76, 116, 122, 32];
 
 test('every supplied Kahoot item and every new task is uniquely addressable and sourced', () => {
   assert.equal(modules.length, 7);
-  assert.equal(allQuestions.length, 188);
+  assert.equal(allQuestions.length, 228);
   assert.equal(byId.size, allQuestions.length);
   assert.equal(new Set(allQuestions.map(q => q.prompt)).size, allQuestions.length);
   for (const module of modules) {
@@ -42,7 +42,7 @@ test('every supplied Kahoot item and every new task is uniquely addressable and 
 test('exam scope, practice totals and balanced sample use the same question identities', () => {
   assert.equal(catalogById.get('kahoot').questions.length, 72);
   assert.equal(catalogById.get('practice').questions.length, 108);
-  assert.equal(catalogById.get('all').questions.length, 180);
+  assert.equal(catalogById.get('all').questions.length, 220);
   for (const catalog of catalogs) {
     assert.equal(new Set(catalog.questions.map(q => q.id)).size, catalog.questions.length);
     assert.ok(catalog.questions.every(q => q === byId.get(q.id)));
@@ -53,6 +53,32 @@ test('exam scope, practice totals and balanced sample use the same question iden
   assert.equal(new Set(sample.map(q => q.kind)).size, 5);
   for (let m = 1; m <= 6; m++) assert.equal(sample.filter(q => q.module === m).length, 4);
   assert.ok(sample.every(q => q.origin === 'practice'));
+});
+
+test('the 2024 exam keeps its 40 question numbers and corrects both zero-point responses', () => {
+  const pastExam = catalogById.get('exam-2024-11-29');
+  assert.equal(pastExam.questions.length * pastExam.pointsPerQuestion, 80);
+  assert.deepEqual(pastExam.questions.map(q => q.number), Array.from({length: 40}, (_, i) => i + 1));
+  assert.deepEqual(pastExam.questions.filter(q => q.kind === 'multi').map(q => q.number), [
+    2, 4, 6, 7, 9, 11, 14, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 31, 33, 35, 36, 38, 39,
+  ]);
+  for (const q of pastExam.questions) {
+    const pages = q.pages.match(/\d+/g).map(Number);
+    assert.ok(pages.every((p, i) => p > 0 && p <= slideCounts[q.module - 1] && (i === 0 || p > pages[i - 1])), q.id);
+    assert.equal(new Set(q.options).size, 4, q.id);
+    assert.ok(q.why.trim().length > 30 && isCorrect(q, q.solution), q.id);
+    assert.match(sourceLabel(q), new RegExp('29\\.11\\.2024 · Frage ' + q.number + ' / Modul ' + q.module));
+  }
+  const replication = pastExam.questions[3];
+  assert.deepEqual(replication.solution, [
+    'Die Koordination konkurrierender Änderungen kann die Antwortzeit erhöhen.',
+    'Mehrere Primärserver können Schreibanfragen verarbeiten.',
+  ]);
+  assert.equal(isCorrect(replication, replication.options), false);
+  const migration = pastExam.questions[5];
+  assert.equal(migration.kind, 'multi');
+  assert.deepEqual(migration.solution, ['Bei der Übernahme vorhandener Daten aus einem Altsystem in die neue Datenbank']);
+  assert.equal(isCorrect(migration, [...migration.solution, 'Bei der Entwicklung jeder neuen Anwendung']), false);
 });
 
 test('shuffling is stable and preserves the authored answer key', () => {
